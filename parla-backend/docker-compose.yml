@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: parla-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: parla
+      POSTGRES_PASSWORD: parla_dev_password
+      POSTGRES_DB: parla
+    ports:
+      - "5432:5432"
+    volumes:
+      - parla_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parla -d parla"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  parla_pgdata:
