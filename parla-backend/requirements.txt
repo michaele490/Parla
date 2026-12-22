@@ -1,4 +1,4 @@
 sqlalchemy>=2.0,<2.1
 alembic>=1.13
-psycopg[binary]>=3.1
+pg8000>=1.31
 pydantic-settings>=2.2
